@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ventas</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<h1>Ventas Registradas</h1>
+
+<a href="/ventas/nueva">Registrar Nueva Venta</a>
+<br><br>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Fecha</th>
+        <th>Detalle</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="venta : ${ventas}">
+        <td th:text="${venta.id}">1</td>
+        <td th:text="${venta.cliente.nombre}">Cliente A</td>
+        <td th:text="${#dates.format(venta.fecha, 'dd/MM/yyyy')}">20/05/2025</td>
+        <td>
+            <a th:href="@{/ventas/detalle/{id}(id=${venta.id})}">Ver Detalle</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a href="/menu">Volver al Menú</a>
+
+</body>
+</html>

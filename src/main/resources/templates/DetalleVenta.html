@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalle de Venta</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<h1>Detalle de Venta - ID: <span th:text="${venta.id}"></span></h1>
+<p>Cliente: <span th:text="${venta.cliente.nombre}"></span></p>
+<p>Fecha: <span th:text="${#dates.format(venta.fecha, 'dd/MM/yyyy')}"></span></p>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio Unitario</th>
+        <th>Subtotal</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="detalle : ${venta.detalles}">
+        <td th:text="${detalle.producto.nombre}"></td>
+        <td th:text="${detalle.cantidad}"></td>
+        <td th:text="${detalle.precio}"></td>
+        <td th:text="${detalle.cantidad * detalle.precio}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<p><strong>Total: </strong><span th:text="${venta.total}"></span></p>
+
+<a href="/ventas">Volver al listado de ventas</a>
+
+</body>
+</html>

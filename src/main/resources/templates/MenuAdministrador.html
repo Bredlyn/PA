@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Menú Administrador</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<h1>Bienvenido Administrador</h1>
+
+<nav>
+    <ul>
+        <li><a th:href="@{/proveedores/registro}">Registrar Proveedor</a></li>
+        <li><a th:href="@{/productos}">Ver Productos</a></li>
+        <li><a th:href="@{/detallecompras}">Ver Detalles de Compras</a></li>
+        <li><a th:href="@{/logout}">Cerrar Sesión</a></li>
+    </ul>
+</nav>
+</body>
+</html>

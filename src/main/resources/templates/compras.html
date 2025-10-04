@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Compras Registradas</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<h1>Listado de Compras</h1>
+
+<a href="/compras/nuevo">Registrar Nueva Compra</a>
+<br><br>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="compra : ${compras}">
+        <td th:text="${compra.id}">1</td>
+        <td th:text="${compra.producto.nombre}">Perfume XYZ</td>
+        <td th:text="${compra.cantidad}">10</td>
+        <td th:text="${#dates.format(compra.fecha, 'dd/MM/yyyy')}">20/05/2025</td>
+        <td>
+            <a th:href="@{/compras/eliminar/{id}(id=${compra.id})}">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

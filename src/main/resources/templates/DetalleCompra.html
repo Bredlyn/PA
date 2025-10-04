@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalle de Compra</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<h1>Detalle de Compra</h1>
+
+<!-- Mostrar datos de la compra -->
+<div th:if="${compra != null}">
+    <p><strong>ID Compra:</strong> <span th:text="${compra.id}"></span></p>
+    <p><strong>Proveedor:</strong> <span th:text="${compra.proveedor.nombre}"></span></p>
+    <p><strong>Fecha:</strong> <span th:text="${#dates.format(compra.fecha, 'dd/MM/yyyy HH:mm')}"></span></p>
+
+    <!-- Tabla de detalles de compra -->
+    <table border="1">
+        <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio Unitario</th>
+            <th>Subtotal</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="detalle : ${compra.detalles}">
+            <td th:text="${detalle.producto.nombre}"></td>
+            <td th:text="${detalle.cantidad}"></td>
+            <td th:text="${#numbers.formatDecimal(detalle.precio, 1, 'POINT', 2, 'NONE')}"></td>
+            <td th:text="${#numbers.formatDecimal(detalle.subtotal, 1, 'POINT', 2, 'NONE')}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p><strong>Total: </strong>
+        <span th:text="${#numbers.formatDecimal(compra.total, 1, 'POINT', 2, 'NONE')}"></span>
+    </p>
+
+</div>
+
+<!-- Si no existe compra -->
+<div th:if="${compra == null}">
+    <p>No se encontró información de la compra.</p>
+</div>
+
+<a th:href="@{/compras}">Volver al listado de compras</a>
+
+</body>
+</html>

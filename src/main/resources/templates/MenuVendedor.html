@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Menú Vendedor</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<h1>Bienvenido Vendedor</h1>
+
+<nav>
+    <ul>
+        <li><a th:href="@{/productos}">Ver Productos</a></li>
+        <li><a th:href="@{/ventas/registro}">Registrar Venta</a></li>
+        <li><a th:href="@{/detalleventas}">Ver Detalles de Ventas</a></li>
+        <li><a th:href="@{/logout}">Cerrar Sesión</a></li>
+    </ul>
+</nav>
+</body>
+</html>

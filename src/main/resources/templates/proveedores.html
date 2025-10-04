@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Proveedores</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<h1>Proveedores</h1>
+
+<a href="/proveedores/nuevo">Registrar Nuevo Proveedor</a>
+<br><br>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Producto</th>
+        <th>Cantidad Producto</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="prov : ${proveedores}">
+        <td th:text="${prov.id}">1</td>
+        <td th:text="${prov.nombre}">Proveedor A</td>
+        <td th:text="${prov.producto}">Perfume A</td>
+        <td th:text="${prov.cantidadProducto}">50</td>
+        <td>
+            <a th:href="@{/proveedores/editar/{id}(id=${prov.id})}">Editar</a> |
+            <a th:href="@{/proveedores/eliminar/{id}(id=${prov.id})}">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a href="/menu">Volver al Menú</a>
+
+</body>
+</html>
